@@ -51,3 +51,11 @@ buddycn --cli --plugin-dir "D:/code/workspace/codebuddy-harness-101/plugins" \
 - 用户级 `~/.codebuddy/settings.json` 里的 `hooks.SessionStart` 和插件自带 hooks 是两条独立通道，同装会各注入一次；用插件就撤用户级钩子（见 momojie-assistant `ops/home/codebuddy/全局指令.md`）。
 - CLI 以 `--strict-mcp-config` 启动，workspace 的 `.mcp.json` 不会自动读，要显式 `--mcp-config .mcp.json`。
 - 无窗口 `--cli` 跑完可能留下 `--cli-args-file` 进程；冒烟完用 PowerShell 按命令行过滤清理。
+
+## 6. 按项目（workspace）启用插件
+
+- 项目级 CodeBuddy 设置文件 = `<workspace>/.codebuddy/settings.json`，可写 `enabledPlugins`（`{ "插件名@市场名": true }`）。
+- 实测（2026-12-22）：在 `codebuddy-harness-101/.codebuddy/settings.json` 写 `plugin-dev@codebuddy-plugins-official: true` 后，只有该 workspace 的会话加载 `plugin-dev`（日志 `Loaded plugin components for plugin-dev... 3 agent(s), 1 command(s), 7 skill(s)`）；在别的 workspace 跑的会话完全不加载它（日志零命中）。
+- 前提：插件必须已在 `~/.codebuddy/plugins/installed_plugins.json` 有安装记录、缓存目录 `~/.codebuddy/plugins/cache/<市场名>/<插件名>/<版本>` 有文件。项目级 `enabledPlugins` 只负责“在这个 workspace 启用”，不做安装。
+- 官方市场插件的安装：CLI 的 `--cli` 模式不跑 `plugin` 子命令（会提示 `--cli does not run the 'plugin' subcommand`）；本次是把官方市场目录里 `plugin-dev` 拷进缓存目录、往 `installed_plugins.json` 补一条 `scope: "user"` 的安装记录（不写 `settings.json` 的 `enabledPlugins`），再用项目级设置只在本仓启用。
+- 注意：`plugin-dev` 的 `agents/*.md` frontmatter 在加载时打 `Malformed YAML frontmatter` 警告（3 个 agent），但组件仍计入加载统计；7 个 skill 和 `/plugin-dev:create-plugin` 命令正常加载。

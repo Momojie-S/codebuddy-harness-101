@@ -16,6 +16,7 @@ Thumbs.db
 # CodeBuddy 运行时产物（项目级 skill 豁免）
 .codebuddy/*
 !.codebuddy/skills/
+!.codebuddy/settings.json
 .codebuddy-shared/
 
 # 本地凭据（绝不入库）
