@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/scripts/inject-agents-local.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

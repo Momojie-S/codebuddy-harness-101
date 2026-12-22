@@ -1,0 +1,25 @@
+# 依赖与产物
+node_modules/
+lib/
+dist/
+*.tsbuildinfo
+
+# 个人配置（agent 个人指令不提交；AGENTS.md 是项目级指令，要提交）
+.agents/
+AGENTS.local.md
+
+# 系统
+.DS_Store
+Thumbs.db
+.debug/
+
+# CodeBuddy 运行时产物（项目级 skill 豁免）
+.codebuddy/*
+!.codebuddy/skills/
+.codebuddy-shared/
+
+# 本地凭据（绝不入库）
+.env
+
+# 临时文件
+.temp/
