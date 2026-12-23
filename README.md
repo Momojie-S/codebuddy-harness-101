@@ -8,7 +8,7 @@
 
 | 插件 | 路径 | 作用 |
 |------|------|------|
-| codebuddy-agents-local（0.1.0：待装机实测） | `plugins/codebuddy-agents-local` | 会话启动时把 workspace 的 `AGENTS.local.md`（个人指令，gitignore 不提交）注入模型上下文：SessionStart 钩子读文件经 `additionalContext` 注入，补齐原生不加载该文件的缺口 |
+| codebuddy-agents-local（0.1.0：待装机实测） | `plugins/codebuddy-agents-local`（子模块，源码归 `Momojie-S/codebuddy-agents-local`） | 会话启动时把 workspace 的 `AGENTS.local.md`（个人指令，gitignore 不提交）注入模型上下文：SessionStart 钩子读文件经 `additionalContext` 注入，补齐原生不加载该文件的缺口 |
 
 ## 私有插件 / 第三方
 

@@ -1,0 +1,3 @@
+[submodule "plugins/codebuddy-agents-local"]
+	path = plugins/codebuddy-agents-local
+	url = https://github.com/Momojie-S/codebuddy-agents-local.git

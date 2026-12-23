@@ -30,7 +30,7 @@ CodeBuddy 插件 = 一个目录 + `.codebuddy-plugin/plugin.json` 清单（兼�
 
 命名：自研插件统一 `codebuddy-` 前缀（如 `codebuddy-agents-local`），插件名 = 目录名 = 清单 name。
 
-**私有插件只能是子模块，不能是普通文件夹**：本仓是公开仓，直接放在仓里的文件夹一推送就公开。做法是源码放它自己的私有仓（`Momojie-S/<插件名>`），在 `plugins/private/<插件名>` 以子模块挂进来——路径不变，本地市场清单的 `source` 照旧。往本仓提交前先看 `git status` 里 `plugins/private/` 下有没有新出现的普通文件夹，再对照 `git ls-files -s plugins | awk '$1=="160000"'` 里的子模块清单。
+**插件一律用 git submodule 挂载，不作为普通文件夹提交**（2026-12-23 人类老莫定）：源码放独立的 `Momojie-S/<插件名>` 仓，本仓 `plugins/<插件名>` 以子模块挂进来（私有插件放 `plugins/private/<插件名>`，源码放私有仓）——路径不变，本地市场清单的 `source` 照旧。新增插件流程：建 `Momojie-S/<插件名>` 仓 → `git submodule add <url> plugins/<插件名>` → 在 `marketplace.json` 登记。往本仓提交前先看 `git status` 里 `plugins/` 下有没有新出现的普通文件夹（非子模块），再对照 `git ls-files -s plugins | awk '$1=="160000"'` 里的子模块清单。
 
 ### 2.2 hooks（当前主力组件）
 
